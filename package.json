@@ -1,0 +1,35 @@
+{
+  "name": "agri-trace-platform",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:packages": "npm run build -w @agri/shared-types -w @agri/db -w @agri/service-common -w @agri/api-client",
+    "build:services": "npm run build -w @agri/product-service -w @agri/trace-service -w @agri/mall-service -w @agri/farmer-service -w @agri/recall-service -w @agri/analytics-service -w @agri/api-gateway",
+    "build:apps": "npm run build -w @agri/mall-web -w @agri/farmer-web -w @agri/regulator-web -w @agri/analytics-web",
+    "dev:services": "concurrently \"npm:dev:*\"",
+    "dev:product": "npm run dev -w @agri/product-service",
+    "dev:trace": "npm run dev -w @agri/trace-service",
+    "dev:mall": "npm run dev -w @agri/mall-service",
+    "dev:farmer": "npm run dev -w @agri/farmer-service",
+    "dev:recall": "npm run dev -w @agri/recall-service",
+    "dev:analytics": "npm run dev -w @agri/analytics-service",
+    "dev:gateway": "npm run dev -w @agri/api-gateway",
+    "dev:mall-web": "npm run dev -w @agri/mall-web",
+    "dev:farmer-web": "npm run dev -w @agri/farmer-web",
+    "dev:regulator-web": "npm run dev -w @agri/regulator-web",
+    "dev:analytics-web": "npm run dev -w @agri/analytics-web",
+    "db:generate": "npm run prisma:generate -w @agri/db",
+    "db:push": "npm run prisma:push -w @agri/db",
+    "db:seed": "npm run prisma:seed -w @agri/db"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  }
+}
